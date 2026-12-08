@@ -3,12 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101319">
+  <meta name="theme-color" content="#14171d">
+  <meta name="color-scheme" content="dark">
+  <meta name="format-detection" content="telephone=no">
   <meta name="description" content="高一物理互動電子實驗室。操作 3D 函數波產生器與示波器，觀察波形並探索李賽氏圖形。">
   <title>波形實驗室 · 高一物理</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="application-name" content="波形實驗室">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="波形實驗室">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+
+  <!-- 社群分享預覽 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="波形實驗室 · 高一物理">
+  <meta property="og:description" content="操作 3D 函數波產生器與示波器，觀察波形並探索李賽氏圖形。">
+  <meta property="og:image" content="icons/icon-512.png">
+
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
+  <script type="module" src="pwa.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -18,8 +38,12 @@
       <button class="nav-item" data-view="manual" data-icon="book">操作手冊</button>
       <button class="nav-item" data-view="challenge" data-icon="flag">實驗挑戰</button>
     </nav>
-    <button class="outline audio-toggle" id="nav-audio" data-icon="volume">語音導覽</button>
+    <div class="top-actions">
+      <button class="outline install-btn" id="install-app" type="button" hidden aria-label="安裝 App" title="安裝到裝置，可離線使用"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg><span>安裝 App</span></button>
+      <button class="outline audio-toggle" id="nav-audio" data-icon="volume">語音導覽</button>
+    </div>
   </header>
+  <noscript><p class="noscript">本實驗室需要啟用 JavaScript 才能操作。</p></noscript>
 
   <div class="layout">
     <aside class="sidebar" aria-label="課程導覽">

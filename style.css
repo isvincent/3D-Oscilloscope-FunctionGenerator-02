@@ -12,3 +12,107 @@ dialog{width:min(560px,calc(100% - 24px));max-height:calc(100% - 36px);padding:2
 @media(max-width:840px){.topbar{padding-inline:16px;gap:8px}.nav-item{padding:9px 8px}.layout{grid-template-columns:1fr}.sidebar{position:static;height:auto;padding:12px 15px;border-right:0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr auto;column-gap:14px}.side-heading{margin:0 0 7px;padding:0}.progress-meta{margin:0}.progress{grid-column:1/-1;margin:0 0 8px}.lesson-list{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.sidebar-footer{display:none}.lesson-tab{min-height:44px}.lesson-tab small,.lesson-tab svg{display:none}.lesson-tab strong{white-space:normal}.lesson-number{width:26px;height:26px}.lesson-tab{grid-template-columns:26px 1fr;padding:5px;gap:5px}main{padding:20px 15px 0}.intro{margin-bottom:14px}}
 @media(max-width:620px){.topbar{height:auto;padding:8px 12px 0;grid-template-columns:1fr auto}.top-nav{grid-row:2;grid-column:span 2;justify-content:space-between;gap:0}.nav-item{font-size:13px;justify-content:center;flex:1;padding:8px 3px}.nav-item svg{width:15px;height:15px}.brand{font-size:15px}.brand-icon{width:34px;height:34px}.brand small{font-size:9px}.audio-toggle{font-size:12px;min-height:34px}.lesson-tab{display:flex;flex-direction:column;text-align:center}.lesson-tab strong{font-size:12px}.workbench,.control-grid{grid-template-columns:1fr}.viewer{height:clamp(270px,77vw,410px)}.viewer-top,.viewer-bottom{left:8px;right:8px}.viewer-top{top:8px}.viewer-bottom{bottom:8px}.hotspot{font-size:11px;padding:5px 6px;gap:4px}.hotspot span{width:5px;height:5px}.gesture{font-size:11px}.gesture.desktop{display:none}.gesture.mobile{display:inline-flex}.panel{padding:15px}.control-panel{scroll-margin-top:104px}.intro p{font-size:14px}.dialog-top h2{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* ===== 響應式補強（RWD）與 PWA ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.progress-meta{gap:10px}
+img,canvas,svg,video{max-width:100%}
+.top-actions{justify-self:end;display:flex;align-items:center;gap:8px}
+.install-btn svg{color:var(--lime)}
+.noscript{margin:12px;padding:12px;border:1px solid #bd8058;border-radius:8px;color:#ffd0af;text-align:center}
+.toast{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;bottom:calc(19px + env(safe-area-inset-bottom))}
+.toast[hidden]{display:none!important}
+.toast-action{padding:4px 10px;border-radius:6px;background:var(--lime);color:#1b2713;font-weight:800;font-size:13px}
+
+/* 動態視窗高度（行動瀏覽器網址列伸縮） */
+@supports(height:100dvh){.layout{min-height:calc(100dvh - 72px)}.sidebar{height:calc(100dvh - 72px)}}
+
+/* 瀏海與圓角螢幕安全區域 */
+.topbar{padding-left:max(29px,env(safe-area-inset-left));padding-right:max(29px,env(safe-area-inset-right))}
+main{padding-left:max(30px,env(safe-area-inset-left));padding-right:max(30px,env(safe-area-inset-right));padding-bottom:env(safe-area-inset-bottom)}
+
+/* 獨立 App 模式（加入主畫面後）避開狀態列 */
+@media(display-mode:standalone){.topbar{padding-top:env(safe-area-inset-top);height:calc(72px + env(safe-area-inset-top))}.install-btn{display:none!important}}
+
+/* 大螢幕 */
+@media(min-width:1800px){main{max-width:1680px}.viewer{height:clamp(525px,32vw,640px)}}
+
+@media(max-width:1180px){main{padding-left:max(21px,env(safe-area-inset-left));padding-right:max(21px,env(safe-area-inset-right))}}
+
+/* 平板 */
+@media(max-width:840px){
+  .topbar{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  main{padding-left:max(15px,env(safe-area-inset-left));padding-right:max(15px,env(safe-area-inset-right))}
+  .layout,.sidebar{min-height:0;height:auto}
+  .install-btn span{display:none}.install-btn{padding:7px 10px}
+  .readouts strong{font-size:15px}
+}
+
+/* 手機 */
+@media(max-width:620px){
+  .topbar{padding:8px max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+  .top-actions{gap:6px}
+  .intro h1{font-size:1.75rem}
+  .readouts div{padding:0 6px}
+  .readouts strong{font-size:14px}
+  .bottom-hud>span:last-child{margin-left:0}
+  .panel-header h2{font-size:17px}
+  .lesson-actions>button{flex:1 1 auto}
+  .control-row .segments{flex:1 1 100%}
+  .control-row .segments button{flex:1}
+  .footnote{text-align:center}
+  dialog{padding:16px}
+}
+
+/* 小螢幕手機（iPhone SE 等） */
+@media(max-width:380px){
+  .brand small{display:none}
+  .brand{font-size:14px;gap:8px}
+  .audio-toggle{font-size:0;gap:0;padding:7px 10px}
+  .audio-toggle svg{width:18px;height:18px}
+  .nav-item{font-size:12px;gap:4px}
+  .nav-item svg{display:none}
+  .lesson-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .readouts{grid-template-columns:1fr;gap:6px}
+  .readouts div,.readouts div:first-child{display:flex;justify-content:space-between;align-items:baseline;padding:0;border-left:0}
+  .select-grid{grid-template-columns:1fr}
+  .viewer{height:clamp(240px,80vw,320px)}
+  .hotspot{font-size:10px}
+}
+
+/* 手機橫向：降低頂部列高度、讓 3D 畫面填滿 */
+@media(orientation:landscape) and (max-height:520px){
+  .topbar{position:static;height:auto;padding-top:6px;padding-bottom:6px}
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;min-height:0;padding:8px 15px;border-right:0;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr auto;column-gap:14px}
+  .side-heading{margin:0 0 5px;padding:0}.progress-meta{margin:0}.progress{grid-column:1/-1;margin:0 0 6px}
+  .lesson-list{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .sidebar-footer,.lesson-tab small,.lesson-tab>svg{display:none}
+  .lesson-tab{grid-template-columns:26px 1fr;min-height:40px;padding:4px;gap:5px}.lesson-number{width:26px;height:26px}
+  .intro{display:none}
+  main{padding-top:10px}
+  .viewer{height:calc(100vh - 40px)}
+  @supports(height:100dvh){.viewer{height:calc(100dvh - 40px)}}
+  .workbench{grid-template-columns:1fr 1fr}
+  .control-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* 觸控裝置：加大觸控目標（至少約 44px） */
+@media(pointer:coarse){
+  .nav-item,.outline,.glass,.primary{min-height:44px}
+  .icon-btn{width:44px;height:44px}
+  .zoom button{width:44px;height:42px}
+  .segments button{min-height:38px;padding-inline:10px}
+  select{min-height:42px;font-size:16px}
+  .slider-row input{height:32px}
+  .lesson-tab{min-height:48px}
+  button:hover{filter:none}
+}
+
+/* 列印：只保留文字內容 */
+@media print{
+  .topbar,.sidebar,.viewer,.control-panel,.toast,#monitor-sound,#lesson-audio{display:none!important}
+  body{background:#fff;color:#000}
+  .layout{display:block}
+  .panel{border-color:#999;background:#fff}
+}
