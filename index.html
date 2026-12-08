@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101319">
+  <meta name="description" content="高一物理互動電子實驗室。操作 3D 函數波產生器與示波器，觀察波形並探索李賽氏圖形。">
+  <title>波形實驗室 · 高一物理</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="波形實驗室首頁"><span class="brand-icon" data-icon="wave"></span><span>波形實驗室<small>WAVEFORM LAB</small></span></a>
+    <nav class="top-nav" aria-label="主選單">
+      <button class="nav-item active" data-view="lab" data-icon="cube">3D 實驗室</button>
+      <button class="nav-item" data-view="manual" data-icon="book">操作手冊</button>
+      <button class="nav-item" data-view="challenge" data-icon="flag">實驗挑戰</button>
+    </nav>
+    <button class="outline audio-toggle" id="nav-audio" data-icon="volume">語音導覽</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="課程導覽">
+      <div class="side-heading"><span data-icon="layers"></span><h2>課程導覽</h2></div>
+      <div class="progress-meta"><span>學習進度</span><span id="progress-text">0 / 4</span></div>
+      <div id="progress" class="progress" role="progressbar" aria-label="學習進度" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><i></i></div>
+      <div id="lessons" class="lesson-list"></div>
+      <div class="sidebar-footer">
+        <div class="guide-icon" data-icon="person"></div>
+        <div><strong>林老師</strong><small>實驗室導覽員</small></div>
+        <button class="icon-btn" id="guide" aria-label="和林老師互動" title="和林老師互動" data-icon="message"></button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="intro"><div><div class="eyebrow"><span></span> 高一物理 <b>/</b> 電子量測</div><h1>波形實驗室</h1><p>從產生訊號到讀懂波形，動手操作你的第一組電子量測儀器。</p></div></div>
+
+      <section class="viewer" id="viewer" aria-label="互動 3D 電子實驗室">
+        <div id="world" class="world" tabindex="0" aria-label="3D 視圖。方向鍵旋轉，加減鍵縮放，Home 回到全景。"></div>
+        <div class="viewer-shading" aria-hidden="true"></div>
+        <div class="viewer-top"><span class="live"><i></i><strong>3D</strong> 電子實驗桌</span><button id="reset-camera" class="glass" data-icon="reset">回到全景</button></div>
+        <div id="hotspots" class="hotspots">
+          <button id="spot-gen" class="hotspot generator" data-focus="generator"><span></span>函數波產生器</button>
+          <button id="spot-scope" class="hotspot oscilloscope" data-focus="oscilloscope"><span></span>示波器</button>
+          <button id="spot-guide" class="hotspot instructor" data-focus="instructor"><span></span>林老師</button>
+        </div>
+        <div id="world-notice" class="world-notice" hidden></div>
+        <div class="viewer-bottom"><span class="gesture desktop" data-icon="mouse">拖曳旋轉 <b>·</b> 滾輪縮放</span><span class="gesture mobile" data-icon="mouse">單指旋轉 <b>·</b> 雙指縮放</span><div class="zoom"><button id="zoom-out" aria-label="縮小" data-icon="minus"></button><button id="zoom-in" aria-label="放大" data-icon="plus"></button></div></div>
+      </section>
+
+      <div class="workbench">
+        <section class="panel lesson-panel" aria-labelledby="lesson-title">
+          <div class="panel-header"><div class="section-icon" data-icon="book"></div><div><div class="panel-kicker" id="lesson-index"></div><h2 id="lesson-title"></h2></div><button id="lesson-audio" class="icon-btn" aria-label="播放這一課的語音" title="播放教學語音" data-icon="volume"></button></div>
+          <p id="lesson-description"></p>
+          <ol id="lesson-steps" class="steps"></ol>
+          <div class="lesson-actions"><button id="lesson-action" class="outline"></button><button id="lesson-next" class="primary" data-icon="chevron"></button></div>
+        </section>
+
+        <section class="panel signal-panel" aria-labelledby="readout-title">
+          <div class="panel-header"><div class="section-icon signal-icon" data-icon="wave"></div><div><div class="panel-kicker">即時量測</div><h2 id="readout-title">波形監看</h2></div><button id="monitor-sound" class="icon-btn" aria-label="聆聽 CH1 訊號" title="聆聽 CH1 訊號" data-icon="headphones" aria-pressed="false"></button></div>
+          <div class="screen"><div class="screen-hud"><span id="screen-status"><i></i> TRIG'D</span><span id="screen-mode">時域 · Y–T</span></div><canvas id="monitor" width="720" height="250" role="img" aria-label="即時波形圖"></canvas><div class="screen-hud bottom-hud"><span class="channel-key yellow">CH1 <b id="hud-v1">1 V/div</b></span><span class="channel-key cyan">CH2 <b id="hud-v2">1 V/div</b></span><span id="hud-time">1 ms/div</span></div></div>
+          <div class="readouts"><div><span>頻率 CH1</span><strong id="measure-freq">1.00 <em>kHz</em></strong></div><div><span>峰對峰值 CH1</span><strong id="measure-vpp">2.0 <em>V</em></strong></div><div><span>週期 CH1</span><strong id="measure-period">1.00 <em>ms</em></strong></div></div>
+        </section>
+      </div>
+
+      <section class="panel control-panel" id="controls" aria-labelledby="control-title">
+        <div class="panel-header"><div class="section-icon" data-icon="sliders"></div><div><div class="panel-kicker">操作區</div><h2 id="control-title">儀器控制台</h2></div><button id="reset-instruments" class="outline" data-icon="reset">重設儀器</button></div>
+        <div class="control-grid">
+          <fieldset id="generator-controls"><legend>函數波產生器</legend>
+            <div class="control-row"><span>波形</span><div class="segments" role="group" aria-label="波形"><button data-wave="sine" data-icon="wave">正弦</button><button data-wave="square" data-icon="squarewave">方波</button><button data-wave="triangle" data-icon="trianglewave">三角</button></div></div>
+            <label class="slider-row" for="freq"><span>CH1 頻率</span><output id="freq-value"></output><input id="freq" type="range" min="100" max="2000" step="50"></label>
+            <label class="slider-row" for="amp"><span>CH1 峰對峰值</span><output id="amp-value"></output><input id="amp" type="range" min="0.2" max="6" step="0.2"></label>
+            <div class="control-row"><span>輸出訊號</span><button id="output" class="switch" role="switch" aria-checked="true"><i></i><span>輸出開啟</span></button></div>
+            <div class="control-row"><span>BNC 訊號線</span><button id="connect" class="outline" data-icon="link" aria-pressed="true">拔除訊號線</button></div>
+          </fieldset>
+          <fieldset id="scope-controls"><legend>數位示波器</legend>
+            <div class="control-row"><span>顯示模式</span><div class="segments" role="group" aria-label="示波器顯示模式"><button data-mode="time">Y–T 時域</button><button data-mode="xy">X–Y 雙通道</button></div></div>
+            <div class="select-grid"><label>時基 · TIME/DIV<select id="timebase"><option value="0.1">0.1 ms/div</option><option value="0.2">0.2 ms/div</option><option value="0.5">0.5 ms/div</option><option value="1">1 ms/div</option><option value="2">2 ms/div</option><option value="5">5 ms/div</option></select></label><label>垂直刻度 · VOLTS/DIV<select id="volts"><option value="0.2">0.2 V/div</option><option value="0.5">0.5 V/div</option><option value="1">1 V/div</option><option value="2">2 V/div</option><option value="5">5 V/div</option></select></label></div>
+            <div class="control-row"><span>擷取</span><div class="segments" role="group" aria-label="訊號擷取"><button data-run="true">RUN</button><button data-run="false">STOP</button><button id="autoset">AUTOSET</button></div></div>
+            <label class="slider-row" for="trigger"><span>CH1 上升緣觸發電位</span><output id="trigger-value"></output><input id="trigger" type="range" min="-3" max="3" step="0.1"></label>
+          </fieldset>
+          <fieldset id="xy-controls"><legend>CH2 與李賽氏圖形</legend>
+            <label class="control-row" for="ratio"><span>頻率比 CH1 : CH2</span><select id="ratio"><option value="1">1 : 1</option><option value="2">1 : 2</option><option value="3">1 : 3</option><option value="1.5">2 : 3</option><option value="0.6666666666666666">3 : 2</option></select></label>
+            <label class="slider-row" for="phase"><span>CH2 相位差</span><output id="phase-value"></output><input id="phase" type="range" min="0" max="360" step="15"></label>
+            <label class="slider-row" for="amp2"><span>CH2 峰對峰值</span><output id="amp2-value"></output><input id="amp2" type="range" min="0.2" max="6" step="0.2"></label>
+            <div class="control-row"><span>圖形範例</span><div class="segments" role="group" aria-label="李賽氏圖形範例"><button data-preset="line">斜線</button><button data-preset="circle">圓形</button><button data-preset="eight">八字</button></div></div>
+          </fieldset>
+        </div>
+      </section>
+      <footer class="footnote">波形實驗室 <span>·</span> 高一物理虛擬實驗</footer>
+    </main>
+  </div>
+
+  <dialog id="overlay" aria-labelledby="overlay-title"><div class="dialog-top"><h2 id="overlay-title"></h2><button class="icon-btn" id="close-overlay" aria-label="關閉" data-icon="close"></button></div><div id="overlay-content"></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
